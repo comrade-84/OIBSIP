@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Northstar Account</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="brand-panel">
+      <p class="eyebrow">NORTHSTAR</p>
+      <h1>Make space for your next big idea.</h1>
+      <p>A small client-side authentication demo with a calm, focused dashboard.</p>
+    </section>
+    <section class="auth-panel">
+      <div id="auth-view">
+        <div class="tabs"><button class="tab active" data-mode="login" type="button">Log in</button><button class="tab" data-mode="register" type="button">Create account</button></div>
+        <h2 id="form-title">Welcome back</h2>
+        <p id="form-help">Log in to continue to your dashboard.</p>
+        <form id="auth-form" novalidate>
+          <label for="email">Email</label><input id="email" type="email" autocomplete="email" required>
+          <label for="password">Password</label><input id="password" type="password" minlength="8" autocomplete="current-password" required>
+          <p id="password-hint" class="hint" hidden>Use at least 8 characters and one number.</p>
+          <button class="primary" type="submit" id="submit-button">Log in</button>
+          <p id="feedback" class="feedback" role="alert"></p>
+        </form>
+      </div>
+      <div id="dashboard" hidden>
+        <p class="eyebrow">PRIVATE SPACE</p><h2>Your dashboard</h2><p>You are signed in as <strong id="user-email"></strong>.</p>
+        <div class="welcome-card"><span>✦</span><div><strong>You're all set.</strong><p>This protected view is only available after authentication.</p></div></div>
+        <button class="secondary" id="logout-button" type="button">Log out</button>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

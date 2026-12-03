@@ -1,0 +1,305 @@
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+    color: #23332d;
+    background: #f3f5ef;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 2rem 1rem;
+    background: radial-gradient(circle at 90% 0, #dcebd6, transparent 30rem), #f3f5ef;
+}
+
+.app {
+    width: min(100%, 960px);
+    margin: auto;
+}
+
+header {
+    margin: 3rem 0 2.5rem;
+}
+
+.eyebrow {
+    margin: 0;
+    color: #628b55;
+    font-size: .75rem;
+    font-weight: 800;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+
+h1 {
+    margin: .4rem 0;
+    font-size: clamp(2.4rem, 8vw, 4.5rem);
+    letter-spacing: -.06em;
+}
+
+h1 span {
+    color: #79a96c;
+}
+
+.intro {
+    margin: 0;
+    color: #65756c;
+    font-size: 1.1rem;
+}
+
+.task-form {
+    display: flex;
+    gap: .75rem;
+    margin-bottom: 3rem;
+}
+
+.task-form input {
+    min-width: 0;
+    flex: 1;
+    padding: 1rem 1.2rem;
+    border: 1px solid #d5ded2;
+    border-radius: 12px;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+}
+
+button {
+    border: 0;
+    border-radius: 10px;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+}
+
+.task-form button {
+    padding: 0 1.4rem;
+    background: #263d31;
+    color: #fff;
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid #a6d196;
+    outline-offset: 2px;
+}
+
+.columns {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+}
+
+.task-group {
+    min-height: 270px;
+    padding: 1.5rem;
+    border: 1px solid #dce5d8;
+    border-radius: 18px;
+    background: #fff;
+}
+
+.complete-group {
+    background: #f7fbf4;
+}
+
+.group-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px solid #e6ece3;
+}
+
+h2 {
+    margin: 0 0 1rem;
+    font-size: 1.25rem;
+}
+
+.group-heading span {
+    color: #70906a;
+    font-size: .8rem;
+}
+
+.task-list {
+    display: grid;
+    gap: .75rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .8rem;
+    border-radius: 10px;
+    background: #f4f7f1;
+}
+
+.task-content {
+    min-width: 0;
+}
+
+.task-text {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.task-time {
+    display: block;
+    margin-top: .2rem;
+    color: #8a9a8d;
+    font-size: .7rem;
+}
+
+.task-actions {
+    display: flex;
+    flex-shrink: 0;
+    gap: .35rem;
+}
+
+.task-actions button {
+    padding: .45rem .55rem;
+    background: transparent;
+    color: #54755b;
+    font-size: .75rem;
+}
+
+.task-actions .delete-button {
+    color: #aa6464;
+}
+
+.complete-button {
+    border: 1px solid #9cbe91;
+}
+
+.complete-button::before {
+    content: "Done";
+}
+
+.task-item.completed .task-text {
+    color: #8b9b8e;
+    text-decoration: line-through;
+}
+
+.task-item.completed .complete-button::before {
+    content: "Undo";
+}
+
+.empty {
+    color: #8b9b8e;
+    font-size: .9rem;
+}
+
+.empty[hidden] {
+    display: none;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+}
+
+.edit-dialog {
+    width: min(100% - 2rem, 440px);
+    padding: 1.75rem;
+    border: 1px solid #dce5d8;
+    border-radius: 18px;
+    color: #23332d;
+    background: #fff;
+    box-shadow: 0 20px 60px #1c2b2033;
+}
+
+.edit-dialog::backdrop {
+    background: #17231ccc;
+}
+
+.edit-dialog h2 {
+    margin: 0 0 1.25rem;
+    font-size: 1.4rem;
+}
+
+.edit-dialog label {
+    display: block;
+    margin-bottom: .45rem;
+    color: #65756c;
+    font-size: .9rem;
+    font-weight: 700;
+}
+
+.edit-dialog input {
+    width: 100%;
+    padding: .85rem 1rem;
+    border: 1px solid #d5ded2;
+    border-radius: 10px;
+    color: inherit;
+    font: inherit;
+}
+
+.dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: .65rem;
+    margin-top: 1.5rem;
+}
+
+.dialog-actions button {
+    padding: .75rem 1rem;
+}
+
+.cancel-button {
+    background: #eef2eb;
+    color: #405347;
+}
+
+.save-button {
+    background: #263d31;
+    color: #fff;
+}
+
+.edit-dialog p {
+    margin: 0;
+    color: #65756c;
+    line-height: 1.5;
+}
+
+.delete-confirm-button {
+    background: #aa4848;
+    color: #fff;
+}
+
+@media (max-width: 700px) {
+    .columns {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        margin-top: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .task-form {
+        flex-direction: column;
+    }
+
+    .task-form button {
+        padding: .9rem;
+    }
+
+    .task-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .task-actions {
+        width: 100%;
+    }
+}
